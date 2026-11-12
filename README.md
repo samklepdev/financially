@@ -4,7 +4,7 @@ A personal finance tracker that runs entirely on your own machine. Track expense
 
 Your data never leaves your computer: no cloud, no accounts, no bank logins. Everything is stored in a local SQLite file.
 
-> **Status:** work in progress. Transactions, categories, PDF import with auto-categorization, charts, and an AI chat sidebar are done; bills, budgets, and multi-account support are next. See the [roadmap](#roadmap).
+> **Status:** work in progress. Transactions, categories, PDF import with auto-categorization, charts, an AI chat sidebar, and bills (including recurring detection and one-time deferral) are done; budgets and multi-account support are next. See the [roadmap](#roadmap).
 
 ## Tech stack
 
@@ -135,8 +135,8 @@ Design choices:
 - [x] Spending totals by category and by month
 - [x] Charts
 - [x] Tests with `node:test`
-- [ ] Bills API (schema exists, no service/controller/routes/UI yet)
-- [ ] Recurring bills/subscriptions tracking (detect + manage recurring transactions, upcoming bills widget)
+- [x] Bills API (CRUD routes, `/bills` management page)
+- [x] Recurring bills/subscriptions tracking (detect + manage recurring transactions, upcoming bills widget, one-time deferral)
 - [ ] Budgets per category (monthly caps, progress/alerts)
 - [ ] Multi-account support (tag transactions by source account)
 - [ ] Search/filter on the transactions page (date range, category, amount, text)
