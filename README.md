@@ -2,7 +2,9 @@
 
 A personal finance tracker that runs entirely on your own machine. Track expenses, categorise them by hand or by importing a bank spreadsheet, see where the money goes in charts, and keep an eye on upcoming bills.
 
-Your data never leaves your computer: no cloud, no accounts, no bank logins. Everything is stored in a local SQLite file.
+No cloud, no accounts, no bank logins: everything is stored in a local SQLite file on your computer.
+
+The optional AI features (dashboard chat and category suggestions) send transaction descriptions, category names, spending totals, and your chat messages to the model server set in `LOCAL_MODEL_URL`. By default that is your own computer. If you point it at another machine, that data goes there.
 
 > **Status:** work in progress. Transactions, categories, PDF import with auto-categorization, charts, an AI chat sidebar, and bills (including recurring detection and one-time deferral) are done; budgets and multi-account support are next. See the [roadmap](#roadmap).
 
