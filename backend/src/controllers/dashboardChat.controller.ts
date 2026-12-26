@@ -14,9 +14,9 @@ function isValidMessages(value: unknown): value is ChatMessage[] {
 }
 
 /**
- * Validates the chat request body, asks the local Ollama model for a
+ * Validates the chat request body, asks the local model for a
  * reply grounded in the user's transactions for the given range, and
- * returns it. Responds 502 with a plain-language error if Ollama can't
+ * returns it. Responds 502 with a plain-language error if it can't
  * be reached.
  */
 export async function postChatMessage(req: Request, res: Response) {
@@ -35,6 +35,6 @@ export async function postChatMessage(req: Request, res: Response) {
         const reply = await askDashboardAssistant(messages, range as DashboardRange);
         return res.status(200).json({data: {reply}});
     } catch {
-        return res.status(502).json({error: "Can't reach the local AI model. Make sure Ollama is running."});
+        return res.status(502).json({error: "Can't reach the local AI model. Make sure its server is running."});
     }
 }

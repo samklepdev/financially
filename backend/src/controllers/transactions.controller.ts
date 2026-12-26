@@ -2,7 +2,7 @@ import type { Request, Response } from 'express';
 import {validateTransaction} from "../helpers/transactionValidation.ts";
 import {TransactionService} from "../services/transactions.service.ts";
 import {CategoryRuleService} from "../services/categoryRules.service.ts";
-import {suggestCategories} from "../services/ollamaCategorySuggester.service.ts";
+import {suggestCategories} from "../services/categorySuggester.service.ts";
 import {BillService} from "../services/bill.service.ts";
 
 const transactionService = new TransactionService();
@@ -148,10 +148,10 @@ export function deleteTransaction(req: Request<{id: string}>, res: Response) {
 /**
  * Suggests a category for a transaction description without creating anything,
  * for the manual "add transaction" form. Tries exact-description history, then
- * keyword category rules, then falls back to asking the local Ollama model —
+ * keyword category rules, then falls back to asking the local model —
  * the same three-layer signal stack import preview uses, applied to a single
  * description instead of a batch. Always responds 200 with a suggestion object;
- * "no suggestion found" (including Ollama being unreachable) is represented by
+ * "no suggestion found" (including the model being unreachable) is represented by
  * category_id: null, aiSuggested: false rather than an error.
  *
  * @param req Express request containing the transaction description in the request body.

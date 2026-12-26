@@ -61,14 +61,14 @@ test('rejects an invalid range', async () => {
     }
 });
 
-test('returns 502 with a plain-language error when Ollama is unreachable', async () => {
+test('returns 502 with a plain-language error when the local model is unreachable', async () => {
     const {url, close} = await listen(app);
     const originalFetch = globalThis.fetch;
-    // Simulate Ollama being down regardless of whether it's actually running
-    // on this machine, by rejecting only requests aimed at its port.
+    // Simulate the model server being down regardless of whether it's actually running
+    // on this machine, by rejecting only requests aimed at its endpoint.
     globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
         const target = typeof input === 'string' ? input : input.toString();
-        if (target.includes('11434')) {
+        if (target.endsWith('/chat/completions')) {
             throw new Error('simulated connection refused');
         }
         return originalFetch(input, init);
@@ -83,7 +83,7 @@ test('returns 502 with a plain-language error when Ollama is unreachable', async
         });
         assert.equal(res.status, 502);
         const body = await res.json() as {error: string};
-        assert.match(body.error, /Ollama/);
+        assert.match(body.error, /local AI model/);
     } finally {
         globalThis.fetch = originalFetch;
         await close();
