@@ -6,7 +6,7 @@ import './dashboard.css';
 
 type Props = {range: DashboardRange};
 
-const FALLBACK_ERROR = "Can't reach the local AI model. Make sure Ollama is running.";
+const FALLBACK_ERROR = "Can't reach the local AI model. Make sure its server is running.";
 
 function DashboardChat({range}: Props) {
     const [open, setOpen] = useState(() => window.innerWidth > 640);

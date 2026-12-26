@@ -5,7 +5,7 @@ import {mapCsvToTransactions} from '../services/csvImportMapper.service.ts';
 import {validateTransaction} from '../helpers/transactionValidation.ts';
 import {TransactionService} from '../services/transactions.service.ts';
 import {CategoryRuleService} from '../services/categoryRules.service.ts';
-import {suggestCategories} from '../services/ollamaCategorySuggester.service.ts';
+import {suggestCategories} from '../services/categorySuggester.service.ts';
 import {resolveNewCategories} from '../services/importCategoryResolver.service.ts';
 import type {ImportConfirmItem} from '../services/importCategoryResolver.service.ts';
 import type {ImportCandidate, NewTransaction} from '../types/transaction.ts';
@@ -17,7 +17,7 @@ const billService = new BillService();
 
 /**
  * Enriches parsed transactions with a suggested category (exact-history
- * match, then keyword rule, then a local-Ollama fallback for anything still
+ * match, then keyword rule, then a local-model fallback for anything still
  * unmatched) and an `isDuplicate` flag, regardless of which parser produced
  * them. Shared by both the PDF and CSV preview endpoints.
  */
